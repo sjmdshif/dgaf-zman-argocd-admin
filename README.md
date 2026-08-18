@@ -1,4 +1,4 @@
-# dgaf-zman-argocd-admin
+# KubeVerse-argocd-admin
 
 Argo CD administration repository using a Comsafe-style GitOps hierarchy.
 
@@ -29,7 +29,7 @@ Each environment overlay patches:
 
 Base applications use two sources:
 
-1. Helm chart source: `https://github.com/sjmdshif/dgaf.git`
+1. Helm chart source: `https://github.com/sjmdshif/kubeverse-helm-charts.git`
 2. Application values source: this repo via `ref: applications_repo`
 
 This mirrors Comsafe's source separation between chart content and environment values.
@@ -43,7 +43,7 @@ Before applying the new hierarchy, set the correct repo URL for this repo in the
 - `argocd-projects/nonprod/*.yaml`
 - `argocd-projects/prod/*.yaml`
 
-Current placeholders use `https://github.com/sjmdshif/dgaf-zman-argocd-admin.git`.
+Current placeholders use `https://github.com/sjmdshif/kubeverse-argocd-admin.git`.
 
 ## Apply order
 

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: platform-sandbox
   source:
-    repoURL: https://github.com/sjmdshif/dgaf.git
+    repoURL: https://github.com/sjmdshif/kubeverse-helm-charts.git
     targetRevision: main
     path: charts/guestbook
     helm:

@@ -18,12 +18,12 @@ spec:
     syncOptions:
       - CreateNamespace=true
   sources:
-    - repoURL: https://github.com/sjmdshif/dgaf.git
+    - repoURL: https://github.com/sjmdshif/kubeverse-helm-charts.git
       path: charts/guestbook
       targetRevision: PATCH-me
       helm:
         valueFiles:
           - $applications_repo/argocd-apps/base/platform/guestbook-base-values.yaml
-    - repoURL: https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+    - repoURL: https://github.com/sjmdshif/kubeverse-argocd-admin.git
       targetRevision: PATCH-me
       ref: applications_repo

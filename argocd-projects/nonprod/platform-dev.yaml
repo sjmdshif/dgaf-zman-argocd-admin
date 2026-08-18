@@ -6,8 +6,8 @@ metadata:
 spec:
   description: Platform project for dev workloads
   sourceRepos:
-    - https://github.com/sjmdshif/dgaf.git
-    - https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+    - https://github.com/sjmdshif/kubeverse-helm-charts.git
+    - https://github.com/sjmdshif/kubeverse-argocd-admin.git
   destinations:
     - namespace: guestbook-dev
       server: https://kubernetes.default.svc

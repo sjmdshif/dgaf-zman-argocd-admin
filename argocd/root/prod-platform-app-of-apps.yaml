@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+    repoURL: https://github.com/sjmdshif/kubeverse-argocd-admin.git
     path: argocd-apps/overlays/prod/platform
     targetRevision: main
   destination:
