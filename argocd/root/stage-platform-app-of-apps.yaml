@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/sjmdshif/kubeverse-argocd-admin.git
+    repoURL: https://github.com/KubeVerse-playground/kubeverse-argocd-admin.git
     path: argocd-apps/overlays/stage/platform
     targetRevision: main
   destination:

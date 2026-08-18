@@ -6,7 +6,7 @@ metadata:
 spec:
   project: platform-sandbox
   source:
-    repoURL: https://github.com/sjmdshif/kubeverse-helm-charts.git
+    repoURL: https://github.com/KubeVerse-playground/kubeverse-helm-charts.git
     targetRevision: main
     path: charts/guestbook
     helm:
