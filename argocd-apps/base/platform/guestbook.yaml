@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook
+  namespace: argocd
+  labels:
+    application: guestbook
+    component: platform
+spec:
+  project: platform-dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: guestbook
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: https://github.com/sjmdshif/dgaf.git
+      path: charts/guestbook
+      targetRevision: PATCH-me
+      helm:
+        valueFiles:
+          - $applications_repo/argocd-apps/base/platform/guestbook-base-values.yaml
+    - repoURL: https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+      targetRevision: PATCH-me
+      ref: applications_repo

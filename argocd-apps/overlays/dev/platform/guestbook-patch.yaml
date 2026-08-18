@@ -1,0 +1,15 @@
+- op: replace
+  path: /spec/project
+  value: platform-dev
+- op: replace
+  path: /spec/destination/namespace
+  value: guestbook-dev
+- op: replace
+  path: /spec/sources/0/targetRevision
+  value: main
+- op: replace
+  path: /spec/sources/1/targetRevision
+  value: main
+- op: add
+  path: /spec/sources/0/helm/valueFiles/-
+  value: $applications_repo/argocd-apps/overlays/dev/platform/guestbook-values.yaml

@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: stage-
+namespace: argocd
+resources:
+  - ../../../base/platform
+patches:
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Application
+      name: guestbook
+    path: guestbook-patch.yaml

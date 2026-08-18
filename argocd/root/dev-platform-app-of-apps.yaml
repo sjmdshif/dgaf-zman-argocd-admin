@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-platform-app-of-apps
+  namespace: argocd
+  labels:
+    app: platform
+    environment: dev
+    component: app-of-apps
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+    path: argocd-apps/overlays/dev/platform
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-stage
+  namespace: argocd
+spec:
+  description: Platform project for stage workloads
+  sourceRepos:
+    - https://github.com/sjmdshif/dgaf.git
+    - https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+  destinations:
+    - namespace: guestbook-stage
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-prod
+  namespace: argocd
+spec:
+  description: Platform project for prod workloads
+  sourceRepos:
+    - https://github.com/sjmdshif/dgaf.git
+    - https://github.com/sjmdshif/dgaf-zman-argocd-admin.git
+  destinations:
+    - namespace: guestbook-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

@@ -1,0 +1,13 @@
+replicaCount: 2
+
+image:
+  repository: nginxdemos/hello
+  tag: plain-text
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 400m
+    memory: 512Mi

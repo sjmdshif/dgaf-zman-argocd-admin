@@ -1,0 +1,38 @@
+name: Promote targetRevision
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to promote
+        required: true
+        type: choice
+        options:
+          - stage
+          - prod
+      revision:
+        description: Helm chart revision or tag to promote (e.g. v0.1.1)
+        required: true
+        type: string
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update targetRevision patch
+        run: |
+          file="argocd-apps/overlays/${{ github.event.inputs.environment }}/platform/guestbook-patch.yaml"
+          sed -i '0,/path: \/spec\/sources\/0\/targetRevision/{n;s/value: .*/value: ${{ github.event.inputs.revision }}/;}' "$file"
+          grep -n "targetRevision\|value:" "$file"
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add argocd-apps/overlays/${{ github.event.inputs.environment }}/platform/guestbook-patch.yaml
+          git commit -m "promote(${{ github.event.inputs.environment }}): guestbook -> ${{ github.event.inputs.revision }}" || echo "No changes to commit"
+
+      - name: Push
+        run: git push

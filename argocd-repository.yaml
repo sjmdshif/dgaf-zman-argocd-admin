@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+---
+apiVersion: repositories.argoproj.io/v1alpha1
+kind: Repository
+metadata:
+  name: github-com
+  namespace: argocd
+spec:
+  repo: https://github.com/VFDE-Common/ccoe-corporate-playground-zaman-shifat.git
+  username: __GITHUB_USERNAME__
+  password: __GITHUB_TOKEN__
+  insecureIgnoreHostKey: false
+  insecureSkipVerify: false
