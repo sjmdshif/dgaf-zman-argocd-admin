@@ -8,7 +8,7 @@ set -e
 NAMESPACE="argocd"
 SECRET_NAME="github-ssh-key-aws"
 AWS_SECRET_NAME="argocd/github-ssh-key"
-AWS_REGION="eu-central-1"
+AWS_REGION="${AWS_REGION:-us-east-1}"  # Set via environment or default
 AWS_PROFILE="sandbox-fulladmin"
 
 echo "Fetching SSH key from AWS Secrets Manager..."
